@@ -1,0 +1,221 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="GettyBatch 1.0  ·  图片批处理" Width="1120" Height="744" MinWidth="888" MinHeight="588"
+ FontFamily="Microsoft YaHei UI, Microsoft YaHei" FontSize="13" Background="#F6F8F9" Foreground="#1C2D35"
+ WindowStartupLocation="CenterScreen" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" AllowDrop="True">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+   <Setter Property="Foreground" Value="#283C45"/><Setter Property="Background" Value="White"/>
+   <Setter Property="BorderBrush" Value="#CFD9DF"/><Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="Height" Value="34"/><Setter Property="Padding" Value="13,0"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="bg" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="7" Padding="{TemplateBinding Padding}">
+    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bg" Property="BorderBrush" Value="#0BA48E"/><Setter TargetName="bg" Property="Opacity" Value="0.84"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="bg" Property="BorderBrush" Value="#2BB7A8"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="bg" Property="Opacity" Value="0.65"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="bg" Property="Opacity" Value=".44"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Background" Value="#007966"/><Setter Property="BorderBrush" Value="#007966"/><Setter Property="Foreground" Value="White"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+  <Style x:Key="link" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/><Setter Property="Foreground" Value="#506570"/><Setter Property="Padding" Value="7,0"/><Setter Property="Height" Value="29"/></Style>
+  <Style TargetType="RadioButton">
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+    <Border x:Name="bg" CornerRadius="5" Padding="13,6" Background="Transparent" BorderBrush="Transparent" BorderThickness="1">
+     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bg" Property="Background" Value="#E1E9EB"/></Trigger>
+     <Trigger Property="IsChecked" Value="True"><Setter TargetName="bg" Property="Background" Value="White"/><Setter TargetName="bg" Property="BorderBrush" Value="#CBD7D9"/><Setter Property="Foreground" Value="#006957"/><Setter Property="FontWeight" Value="SemiBold"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="bg" Property="BorderBrush" Value="#0BA48E"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="bg" Property="Opacity" Value=".42"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="mdl" TargetType="TextBlock"><Setter Property="FontFamily" Value="Segoe MDL2 Assets"/><Setter Property="FontSize" Value="15"/><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="Margin" Value="0,1,7,0"/></Style>
+  <Style TargetType="ListBoxItem"><Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="Padding" Value="0"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
+    <Border x:Name="cell" Background="Transparent" BorderThickness="1" BorderBrush="Transparent" Padding="9,8" CornerRadius="7" Margin="0,1"><ContentPresenter/></Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="cell" Property="Background" Value="#F4F7F9"/></Trigger>
+     <Trigger Property="IsSelected" Value="True"><Setter TargetName="cell" Property="Background" Value="#E6F5F0"/><Setter TargetName="cell" Property="BorderBrush" Value="#A9D9CB"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+ </Window.Resources>
+ <Grid x:Name="Root" Background="#F6F8F9">
+  <Grid.RowDefinitions><RowDefinition Height="66"/><RowDefinition Height="*"/><RowDefinition Height="128"/></Grid.RowDefinitions>
+  <Border Background="White" BorderBrush="#DAE2E5" BorderThickness="0,0,0,1" Padding="22,0">
+   <DockPanel LastChildFill="False">
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+     <Border Width="34" Height="34" CornerRadius="9" Background="#007966"><Viewbox Margin="6"><Canvas Width="24" Height="24"><Path Data="M3,17 L3,5 Q3,3 5,3 L17,3 M7,9 Q7,7 9,7 L20,7 Q22,7 22,9 L22,19 Q22,21 20,21 L9,21 Q7,21 7,19 Z M8,18 L13,13 L17,17 L19,15 L22,18" Stroke="White" StrokeThickness="1.8" StrokeLineJoin="Round"/><Ellipse Fill="#A2F7D4" Canvas.Left="16" Canvas.Top="10" Height="3" Width="3"/></Canvas></Viewbox></Border>
+     <TextBlock Text="GettyBatch" Margin="11,0,7,2" FontFamily="Segoe UI" FontWeight="Bold" FontSize="22" VerticalAlignment="Center"/>
+     <TextBlock Text="1.0" FontFamily="Segoe UI" VerticalAlignment="Center" Foreground="#647983" FontSize="14"/>
+     <Border Width="1" Height="19" Margin="18,0" Background="#D3DDE2"/><TextBlock Text="图片批处理" VerticalAlignment="Center" FontSize="15" FontWeight="SemiBold"/>
+    </StackPanel>
+    <Button DockPanel.Dock="Right" x:Name="Help" Style="{StaticResource link}" Content="使用说明" ToolTip="使用说明 (F1)"/>
+    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="0,0,17,0" VerticalAlignment="Center"><Ellipse Width="7" Height="7" Fill="#139373" Margin="0,0,7,0"/><TextBlock Foreground="#516A70" Text="本地处理"/></StackPanel>
+   </DockPanel>
+  </Border>
+  <Grid Grid.Row="1">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="308"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+   <Border Background="White" BorderBrush="#DAE2E5" BorderThickness="0,0,1,0" Padding="14,14,14,10">
+    <DockPanel>
+     <UniformGrid DockPanel.Dock="Top" Rows="1" Margin="3,3,3,13" x:Name="Inputs">
+      <Button x:Name="Add" Margin="0,0,4,0"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource mdl}" Text="&#xE710;"/><TextBlock Text="添加图片"/></StackPanel></Button>
+      <Button x:Name="Folder" Margin="4,0,0,0"><StackPanel Orientation="Horizontal"><Path Width="16" Height="13" Stretch="Fill" VerticalAlignment="Center" Stroke="#34505B" StrokeThickness="1.1" StrokeLineJoin="Round" Margin="0,1,7,0" Data="M1,2 H7 L9,5 H18 V15 H1 Z M1,6 H18"/><TextBlock Text="添加文件夹"/></StackPanel></Button>
+     </UniformGrid>
+     <DockPanel DockPanel.Dock="Top" LastChildFill="False" Margin="5,0,0,7">
+      <TextBlock x:Name="Count" Text="图片列表  ·  0" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="14"/>
+      <Button DockPanel.Dock="Right" x:Name="Clear" Style="{StaticResource link}" Content="清空" IsEnabled="False" ToolTip="只清空列表，保留磁盘上的文件"/>
+      <Button DockPanel.Dock="Right" x:Name="Remove" Style="{StaticResource link}" Content="移除" IsEnabled="False" ToolTip="移除选中的图片 (Delete)"/>
+     </DockPanel>
+     <Border DockPanel.Dock="Bottom" BorderBrush="#E3E9EC" BorderThickness="0,1,0,0" Margin="4,8,4,0" Padding="0,10,0,3">
+      <TextBlock x:Name="Stats" Text="612 参考图不单独导出" Foreground="#5F737F" FontSize="12" TextWrapping="Wrap"/>
+     </Border>
+     <Grid>
+      <ListBox x:Name="Queue" BorderThickness="0" Background="Transparent" ScrollViewer.HorizontalScrollBarVisibility="Disabled" VirtualizingStackPanel.VirtualizationMode="Recycling">
+       <ListBox.ItemTemplate><DataTemplate>
+        <Grid ToolTip="{Binding Hint}"><Grid.ColumnDefinitions><ColumnDefinition Width="53"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+         <Border CornerRadius="4" Width="45" Height="45" HorizontalAlignment="Left"><Border.Background><ImageBrush ImageSource="{Binding Thumbnail}" Stretch="UniformToFill"/></Border.Background></Border>
+         <StackPanel Grid.Column="1" VerticalAlignment="Center"><TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+          <DockPanel Margin="0,5,0,0" LastChildFill="False"><TextBlock Text="{Binding Dimensions}" Foreground="#687A82" FontSize="12"/>
+           <TextBlock DockPanel.Dock="Right" Text="{Binding StatusText}" Foreground="{Binding Tone}" FontSize="12"/></DockPanel></StackPanel>
+        </Grid>
+       </DataTemplate></ListBox.ItemTemplate>
+      </ListBox>
+      <StackPanel x:Name="NoFiles" VerticalAlignment="Center" HorizontalAlignment="Center" IsHitTestVisible="False">
+       <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8FD;" Foreground="#9EAFB6" FontSize="28" HorizontalAlignment="Center" Margin="0,0,0,12"/>
+       <TextBlock Text="还没有添加图片" Foreground="#788A92"/>
+      </StackPanel>
+     </Grid>
+    </DockPanel>
+   </Border>
+   <Grid Grid.Column="1" x:Name="Workspace" Margin="21,15,21,12">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <DockPanel LastChildFill="False" Margin="0,0,0,12">
+     <Border Background="#E7ECEF" CornerRadius="7" Padding="2"><StackPanel Orientation="Horizontal">
+      <RadioButton x:Name="Original" GroupName="view" Content="原图" IsChecked="True"/>
+      <RadioButton x:Name="Mark" GroupName="view" Content="处理范围" IsEnabled="False"/>
+      <RadioButton x:Name="Result" GroupName="view" Content="处理结果" IsEnabled="False"/>
+     </StackPanel></Border>
+     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" x:Name="Tools" IsEnabled="False">
+      <Button x:Name="Previous" Style="{StaticResource link}" FontFamily="Segoe MDL2 Assets" Content="&#xE76B;" ToolTip="上一张"/>
+      <Button x:Name="Next" Style="{StaticResource link}" FontFamily="Segoe MDL2 Assets" Content="&#xE76C;" ToolTip="下一张"/>
+      <Border Width="1" Height="18" Margin="8,0" Background="#CDD7DC"/>
+      <Button x:Name="Zoom" Style="{StaticResource link}" Content="原大 100%" ToolTip="切换原大与适应窗口"/>
+     </StackPanel>
+    </DockPanel>
+    <Grid Grid.Row="1" Background="Transparent">
+     <Border x:Name="Viewer" Background="#20282C" CornerRadius="9" Visibility="Collapsed" Padding="5">
+      <ScrollViewer x:Name="Scroll" VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Disabled" PanningMode="Both">
+       <Viewbox x:Name="Fit" Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <Canvas x:Name="Canvas"><Image x:Name="Photo" Stretch="Fill" RenderOptions.BitmapScalingMode="HighQuality"/></Canvas>
+       </Viewbox>
+      </ScrollViewer>
+     </Border>
+     <Grid x:Name="Empty">
+      <Rectangle RadiusX="12" RadiusY="12" Fill="#FBFCFD" Stroke="#A3B8BF" StrokeDashArray="5 4" StrokeThickness="1.3"/>
+      <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="8">
+       <Viewbox Width="100" Height="80" Margin="0,0,0,12"><Canvas Width="108" Height="87">
+        <Rectangle Width="76" Height="57" Canvas.Left="6" Canvas.Top="14" RadiusX="8" RadiusY="8" Fill="#C0E6DC" Stroke="#4EA48F" RenderTransformOrigin=".5,.5"><Rectangle.RenderTransform><RotateTransform Angle="-13"/></Rectangle.RenderTransform></Rectangle>
+        <Rectangle Canvas.Left="23" Canvas.Top="20" Width="76" Height="57" RadiusX="8" RadiusY="8" Fill="#FFFFFF" Stroke="#087464" StrokeThickness="2.5"/>
+        <Path Fill="#DAF3EC" Data="M30,66 L46,44 58,57 69,47 91,70 30,70Z"/>
+        <Path Stroke="#087464" StrokeThickness="2.5" StrokeLineJoin="Round" Data="M30,66 L46,44 58,57 69,47 91,70"/>
+        <Ellipse Width="10" Height="10" Canvas.Top="31" Canvas.Left="64" Fill="#EAB96D"/>
+        <Ellipse Width="28" Height="28" Canvas.Top="6" Canvas.Left="78" Fill="#007966"/>
+        <Path Stroke="White" StrokeThickness="2.5" Data="M92,13 V27 M85,20 H99"/>
+       </Canvas></Viewbox>
+       <TextBlock Text="拖入图片或文件夹" HorizontalAlignment="Center" FontSize="21" FontWeight="SemiBold"/>
+       <TextBlock Text="可混合导入 612、1024、2048 版图片" HorizontalAlignment="Center" Margin="0,8,0,18" Foreground="#5D737C"/>
+       <Button x:Name="Choose" Style="{StaticResource primary}" Content="选择图片" Width="124" Height="37"/>
+       <TextBlock Text="JPG  ·  WebP  ·  PNG  ·  BMP  ·  TIFF" HorizontalAlignment="Center" Foreground="#71858E" FontFamily="Segoe UI" Margin="0,14,0,0" FontSize="12"/>
+      </StackPanel>
+     </Grid>
+    </Grid>
+    <TextBlock Grid.Row="2" x:Name="Detail" Text="同时导入三版，优先反算 2048，用 1024 和 612 补足遮挡。" Foreground="#546C77" Margin="1,10,0,0" TextTrimming="CharacterEllipsis"/>
+   </Grid>
+   <Border Grid.Column="1" x:Name="Guide" Visibility="Collapsed" Margin="21,15,21,12" CornerRadius="10" BorderThickness="1" BorderBrush="#D7E2E4" Background="White">
+    <Border.Resources>
+     <Style x:Key="step" TargetType="TextBlock">
+      <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="15"/><Setter Property="VerticalAlignment" Value="Center"/>
+     </Style>
+     <Style x:Key="index" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="Segoe UI"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Foreground" Value="#007966"/><Setter Property="FontSize" Value="15"/><Setter Property="Width" Value="36"/>
+     </Style>
+     <Style x:Key="copy" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="#455E66"/><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="LineHeight" Value="21"/><Setter Property="Margin" Value="36,4,0,0"/>
+     </Style>
+    </Border.Resources>
+    <DockPanel>
+     <Border DockPanel.Dock="Top" BorderBrush="#E2EBEC" BorderThickness="0,0,0,1" Padding="23,13,16,13">
+      <DockPanel LastChildFill="False">
+       <TextBlock FontSize="19" FontWeight="SemiBold" Text="使用说明" VerticalAlignment="Center"/>
+       <Button x:Name="Back" DockPanel.Dock="Right" Style="{StaticResource link}" ToolTip="返回预览 (Esc)">
+        <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource mdl}" Text="&#xE72B;"/><TextBlock Text="返回预览"/></StackPanel>
+       </Button>
+      </DockPanel>
+     </Border>
+     <Border DockPanel.Dock="Bottom" BorderThickness="0,1,0,0" BorderBrush="#E2EBEC" Padding="24,12" Background="#FAFCFC" CornerRadius="0,0,9,9">
+      <TextBlock Foreground="#586D75" FontSize="12" TextWrapping="Wrap"><Run FontWeight="SemiBold">Ctrl + O</Run>  添加图片　　 <Run FontWeight="SemiBold">Delete</Run>  移出列表　　 <Run FontWeight="SemiBold">F1</Run>  使用说明　　 <Run FontWeight="SemiBold">Esc</Run>  返回</TextBlock>
+     </Border>
+     <ScrollViewer x:Name="GuideScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" PanningMode="VerticalOnly">
+      <StackPanel Margin="24,13,24,10">
+       <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource index}" Text="01"/><TextBlock Style="{StaticResource step}" Text="添加同一张照片的不同尺寸"/></StackPanel>
+       <TextBlock Style="{StaticResource copy}" Text="拖入 612、1024、2048 三版图片，程序会自动配对。&#x0a;也可以拖入文件夹，只读取第一层。612 仅作参考，不单独导出。"/>
+       <StackPanel Orientation="Horizontal" Margin="0,12,0,0"><TextBlock Style="{StaticResource index}" Text="02"/><TextBlock Style="{StaticResource step}" Text="核对处理范围"/></StackPanel>
+       <TextBlock Style="{StaticResource copy}" Text="选中大图，切换到「处理范围」查看橙色框。&#x0a;程序优先保留 2048 的细节，再用小图补充。完全遮挡处仍可能偏糊。"/>
+       <StackPanel Orientation="Horizontal" Margin="0,12,0,0"><TextBlock Style="{StaticResource index}" Text="03"/><TextBlock Style="{StaticResource step}" Text="选择导出尺寸，开始处理"/></StackPanel>
+       <TextBlock Style="{StaticResource copy}" Text="选「仅 2048」时，其他尺寸仍参与计算。勾选「只处理已配对」可跳过单图估算。&#x0a;点击「开始处理」，完成后在「处理结果」查看成品。"/>
+       <Border Background="#EDF7F4" Padding="15,10" Margin="36,11,0,0" CornerRadius="7">
+        <StackPanel>
+         <TextBlock Foreground="#086656" FontWeight="SemiBold" Text="成品与日志"/>
+         <TextBlock TextWrapping="Wrap" LineHeight="21" Foreground="#335952" Margin="0,4,0,0">默认保存到 Downloads\GettyBatch，跟随系统的下载目录。重名时自动加 _2、_3。<LineBreak/>报告统一放在 log 文件夹，按生成时间命名，格式为 年月日_时分秒.csv。</TextBlock>
+        </StackPanel>
+       </Border>
+       <TextBlock Text="只处理有权编辑的图片。原文件保留，导出时逐像素核对框外区域。" Margin="36,10,0,0" TextWrapping="Wrap" Foreground="#647980" FontSize="12"/>
+      </StackPanel>
+     </ScrollViewer>
+    </DockPanel>
+   </Border>
+  </Grid>
+  <Border Grid.Row="2" Background="White" BorderThickness="0,1,0,0" BorderBrush="#D9E1E5" Padding="21,14,21,13">
+   <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="198"/></Grid.ColumnDefinitions>
+    <StackPanel VerticalAlignment="Center" x:Name="Settings">
+     <StackPanel Orientation="Horizontal">
+      <TextBlock Text="导出尺寸" Width="78" VerticalAlignment="Center" FontWeight="SemiBold"/>
+      <Border Background="#EBF0F2" CornerRadius="7" Padding="2" ToolTip="只筛选输出，不限制三图融合。保持原图尺寸。">
+       <StackPanel Orientation="Horizontal">
+        <RadioButton x:Name="All" GroupName="size" IsChecked="True" Content="全部大图"/>
+        <RadioButton x:Name="S1024" GroupName="size" Content="仅 1024"/>
+        <RadioButton x:Name="S2048" GroupName="size" Content="仅 2048"/>
+       </StackPanel></Border>
+      <CheckBox x:Name="Pairs" VerticalAlignment="Center" Margin="22,0,0,0" VerticalContentAlignment="Center" Content=" 只处理已配对" Cursor="Hand"/>
+     </StackPanel>
+     <DockPanel Margin="0,13,0,0">
+      <TextBlock Text="保存位置" VerticalAlignment="Center" Width="78" FontWeight="SemiBold"/>
+      <Button x:Name="Change" DockPanel.Dock="Right" Content="浏览…" Margin="8,0,12,0"/>
+      <Button x:Name="DefaultDest" DockPanel.Dock="Right" Style="{StaticResource link}" Content="恢复默认" ToolTip="恢复到 Downloads\GettyBatch" Visibility="Collapsed" Margin="6,0,0,0"/>
+      <Border BorderThickness="1" BorderBrush="#DFE6EA" CornerRadius="6" Background="#F8FAFB" Padding="10,0"><TextBox x:Name="Destination" VerticalAlignment="Center" Padding="0,1" BorderThickness="0" Background="Transparent" Foreground="#263C46" ToolTip="Downloads 代表系统的下载目录。也可粘贴完整路径，按回车确认，Esc 还原。" AllowDrop="False"/></Border>
+     </DockPanel>
+    </StackPanel>
+    <StackPanel Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center">
+     <TextBlock x:Name="Status" HorizontalAlignment="Center" FontSize="12" Foreground="#4C6270" Text="等待添加图片" Margin="0,0,0,5"/>
+     <Button x:Name="Start" Style="{StaticResource primary}" Content="开始处理" FontSize="15" Height="40" IsEnabled="False" IsDefault="False"/>
+     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,3,0,0">
+      <Button x:Name="Open" Style="{StaticResource link}" Content="打开输出目录" IsEnabled="False"/>
+      <Border Width="1" Height="13" Background="#D3DDE2" Margin="3,0"/>
+      <Button x:Name="Logs" Style="{StaticResource link}" Content="打开日志" IsEnabled="False"/>
+     </StackPanel>
+    </StackPanel>
+   </Grid>
+  </Border>
+  <ProgressBar x:Name="Progress" Grid.Row="2" Height="3" VerticalAlignment="Top" BorderThickness="0" Foreground="#008975" Visibility="Hidden"/>
+  <Border x:Name="DropMask" Grid.RowSpan="3" Background="#EFEEFAF7" BorderThickness="3" BorderBrush="#0C806E" Margin="8" CornerRadius="12" Visibility="Collapsed" IsHitTestVisible="False">
+   <TextBlock Text="松开鼠标，添加到图片列表" FontSize="24" Foreground="#006657" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+  </Border>
+ </Grid>
+</Window>
